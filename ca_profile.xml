@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Synctally Beta 5 for Unraid. Support and bug reports are handled at synctally.eu.</Profile>
+  <Icon>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/icon.png</Icon>
+  <WebPage>https://synctally.eu</WebPage>
+  <Forum>https://synctally.eu/report-a-bug?platform=unraid</Forum>
+  <DonateLink>https://synctally.eu/donate</DonateLink>
+  <DonateText>Donate to Synctally</DonateText>
+</CommunityApplications>

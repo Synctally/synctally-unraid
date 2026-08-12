@@ -1,0 +1,59 @@
+name: Validate Community Applications metadata
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@ac593985615ec2ede58e132d2e21d2b1cbd6127c # v3.3.0
+        with:
+          persist-credentials: false
+      - name: Validate repository boundary and XML
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -S - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          root = Path('.')
+          forbidden = {'.py', '.pyc', '.js', '.jsx', '.ts', '.tsx', '.map', '.whl', '.tar', '.gz', '.zip'}
+          unexpected = [str(path) for path in root.rglob('*') if path.is_file() and '.git' not in path.parts and path.suffix.lower() in forbidden]
+          if unexpected:
+              raise SystemExit(f"Application or build files must not be stored here: {unexpected}")
+          profile = ET.parse('ca_profile.xml').getroot()
+          if profile.tag != 'CommunityApplications' or not (profile.findtext('Profile') or '').strip():
+              raise SystemExit('ca_profile.xml is missing its profile.')
+          template = ET.parse('templates/synctally-beta.xml').getroot()
+          required = ('Name', 'Repository', 'Support', 'Project', 'Overview', 'Category', 'WebUI', 'TemplateURL')
+          missing = [name for name in required if not (template.findtext(name) or '').strip()]
+          if template.tag != 'Container' or missing:
+              raise SystemExit(f"Template is missing required fields: {missing}")
+          if template.findtext('Repository') != 'registry.synctally.eu/synctally/unraid:v0.2.0-beta.5':
+              raise SystemExit('The template is not pinned to the approved Beta 5 Unraid image.')
+          if template.findtext('Beta') != 'true':
+              raise SystemExit('The Unraid listing must remain visibly marked as beta.')
+          if template.findtext('License') != 'https://synctally.eu/licence':
+              raise SystemExit('The proprietary application licence must remain explicit.')
+          if template.findtext('MinVer') != '6.12':
+              raise SystemExit('The supported Unraid floor must remain explicit.')
+          extra = template.findtext('ExtraParams') or ''
+          for value in ('--read-only', '--cap-drop ALL', '--security-opt no-new-privileges:true', '--user 99:100'):
+              if value not in extra:
+                  raise SystemExit(f"The hardened runtime contract is missing {value}.")
+          configs = {item.attrib.get('Name'): item for item in template.findall('Config')}
+          for name in ('Plex database (read-only)', 'Plex logs (read-only)'):
+              if configs.get(name) is None or configs[name].attrib.get('Mode') != 'ro':
+                  raise SystemExit(f"{name} must remain read-only.")
+          if any('TOKEN' in (item.attrib.get('Target') or '') for item in template.findall('Config')):
+              raise SystemExit('Public Unraid metadata must not contain a private tester token field.')
+          PY
+          test -s LICENSE
+          test -s icon.png

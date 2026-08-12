@@ -1,0 +1,21 @@
+# Synctally for Unraid
+
+This repository contains the Unraid Community Applications template, icon and validation files for Synctally Beta 5.
+
+The Synctally application is proprietary and closed source. Its source code is not stored here. The MIT licence in this repository applies only to this repository's template, icon and documentation.
+
+## Current package
+
+- Version: `v0.2.0-beta.5`
+- Platforms: `linux/amd64`, `linux/arm64`
+- Web UI: port `8095`
+- Support: [report a bug](https://synctally.eu/report-a-bug?platform=unraid)
+- Product details: [synctally.eu](https://synctally.eu)
+
+The container runs non-root with a read-only root filesystem, dropped Linux capabilities and read-only Plex database and log mounts. Synctally state is kept under `/data`.
+
+This beta build expires on 24 September 2026 and must be replaced by a later approved build before that date.
+
+## Repository boundary
+
+This repository does not contain the Synctally application, application source, build system, private registry credentials or tester credentials. Reuse of this template does not grant a licence to copy or redistribute the Synctally application.

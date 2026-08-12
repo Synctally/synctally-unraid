@@ -40,7 +40,7 @@ jobs:
               raise SystemExit('The template is not pinned to the approved Beta 5 Unraid image.')
           if template.findtext('Beta') != 'true':
               raise SystemExit('The Unraid listing must remain visibly marked as beta.')
-          if template.findtext('License') != 'https://synctally.eu/licence':
+          if template.findtext('License') != 'https://synctally.eu/eula':
               raise SystemExit('The proprietary application licence must remain explicit.')
           if template.findtext('MinVer') != '6.12':
               raise SystemExit('The supported Unraid floor must remain explicit.')
@@ -54,6 +54,8 @@ jobs:
                   raise SystemExit(f"{name} must remain read-only.")
           if any('TOKEN' in (item.attrib.get('Target') or '') for item in template.findall('Config')):
               raise SystemExit('Public Unraid metadata must not contain a private tester token field.')
+          if configs.get('Timezone') is None or configs['Timezone'].attrib.get('Default') != 'UTC':
+              raise SystemExit('The public template must use a neutral UTC timezone default.')
           PY
           test -s LICENSE
           test -s icon.png

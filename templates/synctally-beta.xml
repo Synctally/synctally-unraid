@@ -16,7 +16,7 @@
   <TemplateURL>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/templates/synctally-beta.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/icon.png</Icon>
   <Beta>true</Beta>
-  <License>https://synctally.eu/licence</License>
+  <License>https://synctally.eu/eula</License>
   <MinVer>6.12</MinVer>
   <ExtraSearchTerms>plex downloads watching history requests media server monitoring self-hosted tautulli</ExtraSearchTerms>
   <Changes>### v0.2.0-beta.5
@@ -35,7 +35,7 @@
   <Config Name="Plex database (read-only)" Target="/plexdb" Default="/mnt/user/appdata/plex/Library/Application Support/Plex Media Server/Plug-in Support/Databases" Mode="ro" Description="Folder containing com.plexapp.plugins.library.db. Mounted read-only." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Plex logs (read-only)" Target="/plexlogs" Default="/mnt/user/appdata/plex/Library/Application Support/Plex Media Server/Logs" Mode="ro" Description="Plex Logs folder. Mounted read-only." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Web UI port" Target="8095" Default="8095" Mode="tcp" Description="Synctally web interface." Type="Port" Display="always" Required="true" Mask="false"/>
-  <Config Name="Timezone" Target="TZ" Default="Europe/London" Mode="" Description="IANA timezone used for local dates and times." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Timezone" Target="TZ" Default="UTC" Mode="" Description="IANA timezone used for local dates and times. Change this to your local timezone." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Require login" Target="APP_AUTH_ENABLED" Default="1" Mode="" Description="Keep sign-in enabled." Type="Variable" Display="advanced" Required="true" Mask="false"/>
   <Config Name="Plex database path" Target="PLEX_DB_PATH" Default="/plexdb/com.plexapp.plugins.library.db" Mode="" Description="Container path to the read-only Plex database." Type="Variable" Display="advanced" Required="true" Mask="false"/>
   <Config Name="Plex log path" Target="PLEX_LOG_DIR" Default="/plexlogs" Mode="" Description="Container path to the read-only Plex logs." Type="Variable" Display="advanced" Required="true" Mask="false"/>

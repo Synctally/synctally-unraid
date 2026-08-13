@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <CommunityApplications>
-  <Profile>Synctally Beta 5 for Unraid. Support and bug reports are handled at synctally.eu.</Profile>
+  <Profile>See what happened after a request. Connect Seerr requests with Plex availability, watching and downloads; monitor live sessions, stream quality and multiple Plex profiles; then build newsletters and updates in Communications Studio.</Profile>
   <Icon>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/icon.png</Icon>
   <WebPage>https://synctally.eu</WebPage>
   <Forum>https://synctally.eu/report-a-bug?platform=unraid</Forum>

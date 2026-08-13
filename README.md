@@ -12,6 +12,14 @@ The Synctally application is proprietary and closed source. Its source code is n
 - Support: [report a bug](https://synctally.eu/report-a-bug?platform=unraid)
 - Product details: [synctally.eu](https://synctally.eu)
 
+## What Synctally does
+
+- Follows Seerr requests into later Plex availability, viewing and device downloads.
+- Separates confirmed transfers from later playback outcomes.
+- Shows live sessions, stream quality, transcodes and server health.
+- Supports one, selected or combined views across up to eight Plex profiles and eight Seerr connections.
+- Builds newsletters, focused updates and per-recipient messages in Communications Studio.
+
 The container runs non-root with a read-only root filesystem, dropped Linux capabilities and read-only Plex database and log mounts. Synctally state is kept under `/data`.
 
 This beta build expires on 24 September 2026 and must be replaced by a later approved build before that date.

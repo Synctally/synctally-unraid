@@ -9,8 +9,8 @@
   <Privileged>false</Privileged>
   <Support>https://synctally.eu/report-a-bug?platform=unraid</Support>
   <Project>https://synctally.eu</Project>
-  <Overview>Synctally Beta 5 for Unraid. It reads the Plex database and logs from read-only mounts and keeps Synctally state under /data. The container runs non-root with a read-only root filesystem and dropped Linux capabilities.</Overview>
-  <Description>Synctally shows Plex watching, downloads, requests and server health from a self-hosted web interface. This is a beta build and expires on 24 September 2026.</Description>
+  <Overview>See what happened after a request. Synctally connects Seerr requests with Plex availability, watching and device downloads, while showing live sessions, stream quality, transcodes and server health. Switch between one, selected or combined views across up to eight Plex profiles and eight Seerr connections. Communications Studio builds newsletters, focused updates and per-recipient messages from current local data.</Overview>
+  <Description>Self-hosted media outcomes intelligence for Plex and Seerr. Trace a request from ask to arrival, later viewing and download outcomes; explore Viewer Stories and Journey Atlas; monitor current playback and server health; and create communications from local data. Beta 5 expires on 24 September 2026.</Description>
   <Category>MediaApp:Video Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8095]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/templates/synctally-beta.xml</TemplateURL>
@@ -19,7 +19,7 @@
   <Beta>true</Beta>
   <License>https://synctally.eu/eula</License>
   <MinVer>6.12</MinVer>
-  <ExtraSearchTerms>plex downloads watching history requests media server monitoring self-hosted tautulli</ExtraSearchTerms>
+  <ExtraSearchTerms>plex seerr overseerr requests request tracking availability watching history downloads offline playback stream quality transcodes server health multi server multiple plex communications newsletters media analytics monitoring self-hosted tautulli tracearr</ExtraSearchTerms>
   <Date>2026-08-13</Date>
   <Changes>### v0.2.0-beta.5
 - Current private-beta build prepared for Unraid Community Applications.

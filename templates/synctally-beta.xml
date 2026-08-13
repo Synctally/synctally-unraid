@@ -1,8 +1,8 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Container version="2">
   <Name>Synctally Beta</Name>
   <Repository>registry.synctally.eu/synctally/unraid:v0.2.0-beta.5</Repository>
-  <Registry>https://registry.synctally.eu</Registry>
+  <Registry>https://registry.synctally.eu/synctally/unraid</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
@@ -14,11 +14,13 @@
   <Category>MediaApp:Video Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8095]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/templates/synctally-beta.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/icon.png</Icon>
   <Beta>true</Beta>
   <License>https://synctally.eu/eula</License>
   <MinVer>6.12</MinVer>
   <ExtraSearchTerms>plex downloads watching history requests media server monitoring self-hosted tautulli</ExtraSearchTerms>
+  <Date>2026-08-13</Date>
   <Changes>### v0.2.0-beta.5
 - Current private-beta build prepared for Unraid Community Applications.
 - Plex database and log mounts remain read-only.

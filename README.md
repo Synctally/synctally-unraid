@@ -22,7 +22,7 @@ The Synctally application is proprietary and closed source. Its source code is n
 
 The container runs non-root with a read-only root filesystem, dropped Linux capabilities and read-only Plex database and log mounts. Synctally state is kept under `/data`.
 
-This beta build expires on 24 September 2026 and must be replaced by a later approved build before that date.
+Beta 5 remains available until it is replaced by a later release. The Unraid template keeps the installed build active, so there is no forced update date.
 
 ## Repository boundary
 

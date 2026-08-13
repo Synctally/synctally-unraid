@@ -10,7 +10,7 @@
   <Support>https://synctally.eu/report-a-bug?platform=unraid</Support>
   <Project>https://synctally.eu</Project>
   <Overview>See what happened after a request. Synctally connects Seerr requests with Plex availability, watching and device downloads, while showing live sessions, stream quality, transcodes and server health. Switch between one, selected or combined views across up to eight Plex profiles and eight Seerr connections. Communications Studio builds newsletters, focused updates and per-recipient messages from current local data.</Overview>
-  <Description>Self-hosted media outcomes intelligence for Plex and Seerr. Trace a request from ask to arrival, later viewing and download outcomes; explore Viewer Stories and Journey Atlas; monitor current playback and server health; and create communications from local data. Beta 5 expires on 24 September 2026.</Description>
+  <Description>Self-hosted media outcomes intelligence for Plex and Seerr. Trace a request from ask to arrival, later viewing and download outcomes; explore Viewer Stories and Journey Atlas; monitor current playback and server health; and create communications from local data.</Description>
   <Category>MediaApp:Video Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8095]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/templates/synctally-beta.xml</TemplateURL>
@@ -23,10 +23,11 @@
   <Date>2026-08-13</Date>
   <Changes>### v0.2.0-beta.5
 - Current private-beta build prepared for Unraid Community Applications.
+- This Unraid build remains available until it is replaced by a later release.
 - Plex database and log mounts remain read-only.
 - The container runs non-root with a read-only root filesystem and no Linux capabilities.
   </Changes>
-  <ExtraParams>--init --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges:true --pids-limit 256 --stop-timeout 30 --user 99:100 --log-opt max-size=10m --log-opt max-file=3</ExtraParams>
+  <ExtraParams>--init --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges:true --pids-limit 256 --stop-timeout 30 --user 99:100 --env SYNCTALLY_BETA_EXPIRY_OVERRIDE=on --log-opt max-size=10m --log-opt max-file=3</ExtraParams>
   <PostArgs/>
   <CPUset/>
   <DateInstalled/>

@@ -43,7 +43,7 @@ jobs:
           if template.findtext('MinVer') != '6.12':
               raise SystemExit('The supported Unraid floor must remain explicit.')
           extra = template.findtext('ExtraParams') or ''
-          for value in ('--read-only', '--cap-drop ALL', '--security-opt no-new-privileges:true', '--user 99:100'):
+          for value in ('--read-only', '--cap-drop ALL', '--security-opt no-new-privileges:true', '--user 99:100', '--env SYNCTALLY_BETA_EXPIRY_OVERRIDE=on'):
               if value not in extra:
                   raise SystemExit(f"The hardened runtime contract is missing {value}.")
           configs = {item.attrib.get('Name'): item for item in template.findall('Config')}

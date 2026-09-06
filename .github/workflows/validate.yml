@@ -34,8 +34,8 @@ jobs:
           missing = [name for name in required if not (template.findtext(name) or '').strip()]
           if template.tag != 'Container' or missing:
               raise SystemExit(f"Template is missing required fields: {missing}")
-          if template.findtext('Repository') != 'registry.synctally.eu/synctally/unraid:v0.2.0-beta.5':
-              raise SystemExit('The template is not pinned to the approved Beta 5 Unraid image.')
+          if template.findtext('Repository') != 'registry.synctally.eu/synctally/unraid@sha256:746c890e9af0c648ddc7d61cbe7f9b0332512f5cdbf40a25021a61d4671c6835':
+              raise SystemExit('The template is not pinned to the approved Beta 6 Unraid image.')
           if template.findtext('Beta') != 'true':
               raise SystemExit('The Unraid listing must remain visibly marked as beta.')
           if template.findtext('License') != 'https://synctally.eu/eula':
@@ -43,13 +43,18 @@ jobs:
           if template.findtext('MinVer') != '6.12':
               raise SystemExit('The supported Unraid floor must remain explicit.')
           extra = template.findtext('ExtraParams') or ''
-          for value in ('--read-only', '--cap-drop ALL', '--security-opt no-new-privileges:true', '--user 99:100', '--env SYNCTALLY_BETA_EXPIRY_OVERRIDE=on'):
+          for value in ('--read-only', '--cap-drop ALL', '--security-opt no-new-privileges:true', '--user 99:100'):
               if value not in extra:
                   raise SystemExit(f"The hardened runtime contract is missing {value}.")
           configs = {item.attrib.get('Name'): item for item in template.findall('Config')}
           for name in ('Plex database (read-only)', 'Plex logs (read-only)'):
               if configs.get(name) is None or configs[name].attrib.get('Mode') != 'ro':
                   raise SystemExit(f"{name} must remain read-only.")
+              if configs[name].attrib.get('Required') != 'false' or configs[name].attrib.get('Default'):
+                  raise SystemExit(f"{name} must be optional without a guessed host path.")
+          forbidden_overrides = ('SYNCTALLY_BETA_EXPIRY_OVERRIDE', 'SYNCTALLY_NO_TELEMETRY', 'DO_NOT_TRACK', 'SYNCTALLY_TEST_INSTALL')
+          if any(value in extra or any(item.attrib.get('Target') == value for item in template.findall('Config')) for value in forbidden_overrides):
+              raise SystemExit('Public installs must not inherit test reporting or expiry overrides.')
           if any('TOKEN' in (item.attrib.get('Target') or '') for item in template.findall('Config')):
               raise SystemExit('Public Unraid metadata must not contain a private tester token field.')
           if configs.get('Timezone') is None or configs['Timezone'].attrib.get('Default') != 'UTC':

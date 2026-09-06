@@ -1,46 +1,40 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <Container version="2">
-  <Name>Synctally Beta</Name>
-  <Repository>registry.synctally.eu/synctally/unraid:v0.2.0-beta.5</Repository>
+  <Name>Synctally</Name>
+  <Repository>registry.synctally.eu/synctally/unraid@sha256:746c890e9af0c648ddc7d61cbe7f9b0332512f5cdbf40a25021a61d4671c6835</Repository>
   <Registry>https://registry.synctally.eu/synctally/unraid</Registry>
   <Network>bridge</Network>
-  <MyIP/>
+  <MyIP />
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Support>https://synctally.eu/report-a-bug?platform=unraid</Support>
   <Project>https://synctally.eu</Project>
-  <Overview>See what happened after a request. Synctally connects Seerr requests with Plex availability, watching and device downloads, while showing live sessions, stream quality, transcodes and server health. Switch between one, selected or combined views across up to eight Plex profiles and eight Seerr connections. Communications Studio builds newsletters, focused updates and per-recipient messages from current local data.</Overview>
-  <Description>Self-hosted media outcomes intelligence for Plex and Seerr. Trace a request from ask to arrival, later viewing and download outcomes; explore Viewer Stories and Journey Atlas; monitor current playback and server health; and create communications from local data.</Description>
+  <Overview>Local media outcomes intelligence for Plex, Jellyfin and mapped Seerr connections.</Overview>
+  <Description>Connect media servers, requests, viewing and downloads with clear source evidence.</Description>
   <Category>MediaApp:Video Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8095]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/templates/synctally-beta.xml</TemplateURL>
-  <ReadMe>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/README.md</ReadMe>
-  <Icon>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/icon.png</Icon>
+  <ReadMe>https://synctally.eu/downloads/synctally-beta6-docker-readme.txt</ReadMe>
+  <Icon>https://synctally.eu/favicon-512.png</Icon>
   <Beta>true</Beta>
   <License>https://synctally.eu/eula</License>
   <MinVer>6.12</MinVer>
-  <ExtraSearchTerms>plex seerr overseerr requests request tracking availability watching history downloads offline playback stream quality transcodes server health multi server multiple plex communications newsletters media analytics monitoring self-hosted tautulli tracearr</ExtraSearchTerms>
-  <Date>2026-08-13</Date>
-  <Changes>### v0.2.0-beta.5
-- Current private-beta build prepared for Unraid Community Applications.
-- This Unraid build remains available until it is replaced by a later release.
-- Plex database and log mounts remain read-only.
-- The container runs non-root with a read-only root filesystem and no Linux capabilities.
-  </Changes>
-  <ExtraParams>--init --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges:true --pids-limit 256 --stop-timeout 30 --user 99:100 --env SYNCTALLY_BETA_EXPIRY_OVERRIDE=on --log-opt max-size=10m --log-opt max-file=3</ExtraParams>
-  <PostArgs/>
-  <CPUset/>
-  <DateInstalled/>
+  <ExtraSearchTerms>plex seerr requests request tracking availability watching history downloads offline playback stream quality transcodes server health multi server multiple plex communications newsletters media analytics monitoring self-hosted tautulli tracearr</ExtraSearchTerms>
+  <Changes>Public Beta 6. Optional read-only Plex mounts. No build-expiry cutoff.</Changes>
+  <ExtraParams>--init --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges:true --pids-limit 256 --stop-timeout 30 --user 99:100 --log-opt max-size=10m --log-opt max-file=3</ExtraParams>
+  <PostArgs />
+  <CPUset />
+  <DateInstalled />
   <DonateText>Donate</DonateText>
   <DonateLink>https://synctally.eu/donate</DonateLink>
-  <Requires>The /data path must be writable by Unraid nobody:users (99:100). Plex database and log paths are mounted read-only.</Requires>
-  <Config Name="App data" Target="/data" Default="/mnt/cache/appdata/synctally/data" Mode="rw" Description="Persistent Synctally data on a direct cache or pool path. Keep this path across updates." Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Plex database (read-only)" Target="/plexdb" Default="/mnt/user/appdata/plex/Library/Application Support/Plex Media Server/Plug-in Support/Databases" Mode="ro" Description="Folder containing com.plexapp.plugins.library.db. Mounted read-only." Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Plex logs (read-only)" Target="/plexlogs" Default="/mnt/user/appdata/plex/Library/Application Support/Plex Media Server/Logs" Mode="ro" Description="Plex Logs folder. Mounted read-only." Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Web UI port" Target="8095" Default="8095" Mode="tcp" Description="Synctally web interface." Type="Port" Display="always" Required="true" Mask="false"/>
-  <Config Name="Timezone" Target="TZ" Default="UTC" Mode="" Description="IANA timezone used for local dates and times. Change this to your local timezone." Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="Require login" Target="APP_AUTH_ENABLED" Default="1" Mode="" Description="Keep sign-in enabled." Type="Variable" Display="advanced" Required="true" Mask="false"/>
-  <Config Name="Plex database path" Target="PLEX_DB_PATH" Default="/plexdb/com.plexapp.plugins.library.db" Mode="" Description="Container path to the read-only Plex database." Type="Variable" Display="advanced" Required="true" Mask="false"/>
-  <Config Name="Plex log path" Target="PLEX_LOG_DIR" Default="/plexlogs" Mode="" Description="Container path to the read-only Plex logs." Type="Variable" Display="advanced" Required="true" Mask="false"/>
-  <Config Name="Disable optional beta check" Target="SYNCTALLY_NO_TELEMETRY" Default="1" Mode="" Description="Do not send the optional beta running and update check." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Requires>Keep /data on a local pool writable by 99:100. Plex mounts are optional and read-only.</Requires>
+  <Config Name="App data" Target="/data" Default="/mnt/cache/appdata/synctally/data" Mode="rw" Description="Persistent Synctally data on a direct cache or pool path. Keep this path across updates." Type="Path" Display="always" Required="true" Mask="false" />
+  <Config Name="Plex database (read-only)" Target="/plexdb" Default="" Mode="ro" Description="Optional for Plex. Select the real source directory and keep it read-only. Remove this entry for Jellyfin-only." Type="Path" Display="always" Required="false" Mask="false" />
+  <Config Name="Plex logs (read-only)" Target="/plexlogs" Default="" Mode="ro" Description="Optional for Plex. Select the real source directory and keep it read-only. Remove this entry for Jellyfin-only." Type="Path" Display="always" Required="false" Mask="false" />
+  <Config Name="Web UI port" Target="8095" Default="8095" Mode="tcp" Description="Synctally web interface." Type="Port" Display="always" Required="true" Mask="false" />
+  <Config Name="Timezone" Target="TZ" Default="UTC" Mode="" Description="IANA timezone used for local dates and times. Change this to your local timezone." Type="Variable" Display="always" Required="true" Mask="false" />
+  <Config Name="Require login" Target="APP_AUTH_ENABLED" Default="1" Mode="" Description="Keep sign-in enabled." Type="Variable" Display="advanced" Required="true" Mask="false" />
+  <Config Name="Plex database path" Target="PLEX_DB_PATH" Default="/plexdb/com.plexapp.plugins.library.db" Mode="" Description="Container path to the read-only Plex database." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Plex log path" Target="PLEX_LOG_DIR" Default="/plexlogs" Mode="" Description="Container path to the read-only Plex logs." Type="Variable" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Installation platform" Target="SYNCTALLY_INSTALL_PLATFORM" Default="unraid" Mode="" Description="Public installation platform." Type="Variable" Display="advanced" Required="true" Mask="false" />
 </Container>

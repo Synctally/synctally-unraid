@@ -23,7 +23,7 @@ The Synctally application is proprietary and closed source. Its source code is n
 
 The container runs non-root with a read-only root filesystem and dropped Linux capabilities. Optional Plex database and log mounts remain read-only. Synctally state is kept under `/data`.
 
-App versions do not expire. Fresh public installations enable anonymous first-start reporting and daily release/version checks; installation association remains a separate opt-in. Existing saved privacy choices are preserved.
+App versions do not expire.
 
 ## Install or upgrade
 
@@ -37,7 +37,7 @@ registry.synctally.eu/synctally/unraid@sha256:746c890e9af0c648ddc7d61cbe7f9b0332
 
 Apply and sign in at your existing address. Keep your name, ports, mounts, saved settings and secret configuration. Do not install a fresh template over populated data or delete the data directory. Check your connections and history after upgrading.
 
-The [complete installation and upgrade instructions](https://synctally.eu/downloads/synctally-beta6-docker-readme.txt) explain inherited Beta 5 reporting overrides and rollback using the stopped backup. Do not run an older image against the migrated database.
+The [complete installation and upgrade instructions](https://synctally.eu/downloads/synctally-beta6-docker-readme.txt) explain installation, preserving existing data and rollback using the stopped backup. Do not run an older image against the migrated database.
 
 ## Repository boundary
 

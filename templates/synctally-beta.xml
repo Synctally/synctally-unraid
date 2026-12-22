@@ -15,7 +15,7 @@
   <WebUI>http://[IP]:[PORT:8095]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/templates/synctally-beta.xml</TemplateURL>
   <ReadMe>https://synctally.eu/downloads/synctally-beta6-docker-readme.txt</ReadMe>
-  <Icon>https://synctally.eu/favicon-512.png</Icon>
+  <Icon>https://raw.githubusercontent.com/Synctally/synctally-unraid/main/images/synctally-beta-icon.png</Icon>
   <Beta>true</Beta>
   <License>https://synctally.eu/eula</License>
   <MinVer>6.12</MinVer>
